@@ -3,7 +3,9 @@
 Este é o **contrato** entre a API e o front-end do CineSenai.
 O front já está pronto e chama exatamente estas rotas, então a missão de vocês é criar cada uma **com a URL, o body e a resposta iguais aos daqui**.
 
-> ✅ **Já vem pronto na base:** Auth (login e cadastro) e o CRUD de Usuário (modelo para copiar).
+> ✅ **Já vem pronto na base:** Auth (login e cadastro), o CRUD de Usuário e o módulo de **Filmes** completo (com upload de imagem) — use como modelo.
+>
+> 🔓 **Permissões:** só as rotas **DELETE** pedem ADMIN. As outras são abertas (🌐), menos as que precisam saber **quem é o usuário** (🔑: reservas e avaliar filme).
 
 ---
 
@@ -15,14 +17,14 @@ O front já está pronto e chama exatamente estas rotas, então a missão de voc
 | **Erros sempre com `mensagem`** | `return NotFound(new { mensagem = "Filme não encontrado." });` — o front mostra esse texto na tela |
 | **IDs são Guid** | No banco o `id` é `uniqueidentifier`. Gere com `Guid.NewGuid()` no cadastro (o banco não gera sozinho) |
 | **Datas** | Formato `"2026-12-08T19:30:00Z"` (o front exibe em UTC) |
-| **Cargos** | `"ADMIN"` ou `"USUARIO"` — use `[Authorize(Roles = "ADMIN")]` |
+| **Cargos** | `"ADMIN"` ou `"USUARIO"` — só os **DELETE** pedem ADMIN: `[Authorize(Roles = "ADMIN")]` |
 
 ### Legenda
 | Ícone | Significado |
 |---|---|
 | 🌐 | Livre (sem token) → `[AllowAnonymous]` |
 | 🔑 | Precisa de token → `[Authorize]` |
-| 👑 | Só ADMIN → `[Authorize(Roles = "ADMIN")]` |
+| 👑 | Só ADMIN → `[Authorize(Roles = "ADMIN")]` (só nos DELETE) |
 
 ### Receita de cada recurso
 Para cada bloco abaixo vocês vão criar:
@@ -67,23 +69,25 @@ O Model não serve como JSON por 3 motivos:
 
 ---
 
-## 🎬 2. Filmes
+## 🎬 2. Filmes — ✅ PRONTO
 
 **Arquivos:**
-- [ ] `Interfaces/IFilmeRepository.cs`
-- [ ] `Repositories/FilmeRepository.cs`
-- [ ] `DTO/FilmeDTO.cs` (código abaixo)
-- [ ] `Controllers/FilmeController.cs` → `[Route("api/filmes")]`
+- [x] `Interfaces/IFilmeRepository.cs`
+- [x] `Repositories/FilmeRepository.cs`
+- [x] `DTO/FilmeDTO.cs` (código abaixo)
+- [x] `Controllers/FilmeController.cs` → `[Route("api/filmes")]`
+
+> 💡 Abra o `FilmeController` para ver o CRUD completo com DTO, o 409 no DELETE e o upload de imagem: é o modelo para Salas, Sessões e o resto.
 
 | Método | Rota | Acesso | Body | Resposta |
 |---|---|---|---|---|
 | GET | `/api/filmes` | 🌐 | — | `200` `[Filme]` |
 | GET | `/api/filmes/{id}` | 🌐 | — | `200` `Filme` · `404` |
-| POST | `/api/filmes` | 👑 | `{ titulo, genero, duracaoMinutos, descricao, urlPoster }` | `201` `Filme` |
-| PUT | `/api/filmes/{id}` | 👑 | mesmo do POST | `200` `Filme` · `404` |
-| DELETE | `/api/filmes/{id}` | 👑 | — | `204` · `404` |
-| POST | `/api/filmes/{id}/imagem` | 👑 | **form-data**, campo `imagem` (arquivo) | `200` `Filme` com `urlPoster` novo |
-| DELETE | `/api/filmes/{id}/imagem` | 👑 | — | `200` `Filme` com `urlPoster: null` |
+| POST | `/api/filmes` | 🌐 | `{ titulo, genero, duracaoMinutos, descricao, urlPoster }` | `201` `Filme` |
+| PUT | `/api/filmes/{id}` | 🌐 | mesmo do POST | `200` `Filme` · `404` |
+| DELETE | `/api/filmes/{id}` | 👑 | — | `204` · `404` · `409` se tiver sessões |
+| POST | `/api/filmes/{id}/imagem` | 🌐 | **form-data**, campo `imagem` (arquivo) | `200` `Filme` com `urlPoster` novo |
+| DELETE | `/api/filmes/{id}/imagem` | 🌐 | — | `200` `Filme` com `urlPoster: null` |
 
 **Filme:**
 ```json
@@ -130,7 +134,7 @@ namespace API_CINESENAI.DTO
 }
 ```
 
-> 💡 Upload: receba `IFormFile imagem` com `[FromForm]`, salve em `wwwroot/imagens/` e grave a URL em `urlPoster`. Para a imagem abrir no navegador, adicione `app.UseStaticFiles();` no `Program.cs`.
+> 💡 Upload: o `FilmeController` recebe `IFormFile imagem`, salva em `wwwroot/imagens/{id}.jpg` e grava a URL em `urlPoster`. O `app.UseStaticFiles();` do `Program.cs` faz a imagem abrir no navegador.
 
 ---
 
@@ -196,7 +200,7 @@ namespace API_CINESENAI.DTO
 |---|---|---|---|---|
 | GET | `/api/salas` | 🌐 | — | `200` `[Sala]` |
 | GET | `/api/salas/{id}` | 🌐 | — | `200` `Sala` · `404` |
-| POST | `/api/salas` | 👑 | `{ nome, fileiras, assentosPorFileira }` | `201` `Sala` |
+| POST | `/api/salas` | 🌐 | `{ nome, fileiras, assentosPorFileira }` | `201` `Sala` |
 | DELETE | `/api/salas/{id}` | 👑 | — | `204` · `404` · `409` se tiver sessões |
 
 **Sala:**
@@ -250,7 +254,7 @@ namespace API_CINESENAI.DTO
 | GET | `/api/sessoes?filmeId={id}` | 🌐 | — | `200` `[SessaoCompleta]` do filme |
 | GET | `/api/sessoes/{id}` | 🌐 | — | `200` `SessaoCompleta` · `404` |
 | GET | `/api/sessoes/{id}/assentos` | 🌐 | — | `200` `[Assento]` com `disponivel` |
-| POST | `/api/sessoes` | 👑 | `{ filmeId, salaId, inicio, fim, preco }` | `201` `SessaoCompleta` · `404` filme/sala |
+| POST | `/api/sessoes` | 🌐 | `{ filmeId, salaId, inicio, fim, preco }` | `201` `SessaoCompleta` · `404` filme/sala |
 | DELETE | `/api/sessoes/{id}` | 👑 | — | `204` · `404` |
 
 **SessaoCompleta** (filme e sala vêm **dentro** da sessão — use `.Include()`):
@@ -460,15 +464,15 @@ public static ReservaCompletaDTO ParaResposta(Reservas r) => new()
 ## 👑 7. Admin
 
 **Arquivos:**
-- [ ] `Controllers/AdminController.cs` → `[Route("api/admin")]` + `[Authorize(Roles = "ADMIN")]` na classe
+- [ ] `Controllers/AdminController.cs` → `[Route("api/admin")]` (rotas abertas, sem `[Authorize]`)
 - [ ] `DTO/RelatorioDTO.cs` (código abaixo)
 - (reaproveita os repositórios de Reserva, Filme e Usuário)
 
 | Método | Rota | Acesso | Body | Resposta |
 |---|---|---|---|---|
-| GET | `/api/admin/reservas` | 👑 | — | `200` `[ReservaCompleta]` de todos |
-| GET | `/api/admin/relatorios` | 👑 | — | `200` `Relatorio` |
-| PATCH | `/api/admin/usuarios/{id}/promover` | 👑 | — | `200` `{ id, nome, cargo: "ADMIN" }` · `404` |
+| GET | `/api/admin/reservas` | 🌐 | — | `200` `[ReservaCompleta]` de todos |
+| GET | `/api/admin/relatorios` | 🌐 | — | `200` `Relatorio` |
+| PATCH | `/api/admin/usuarios/{id}/promover` | 🌐 | — | `200` `{ id, nome, cargo: "ADMIN" }` · `404` |
 
 **Relatorio** (conta só reservas **ATIVAS**):
 ```json
@@ -534,7 +538,7 @@ return reservas.Select(ParaResposta).ToList();
 ## 🧭 Ordem sugerida
 
 ```
-Auth ✅ → Filmes → Salas → Sessões → Reservas → Avaliações → Admin
+Auth ✅ → Filmes ✅ → Salas → Sessões → Reservas → Avaliações → Admin
 ```
 Cada etapa depende da anterior (sessão precisa de filme e sala, reserva precisa de sessão…).
 

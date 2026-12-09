@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "CineSenai - Rotas Completas (alunos)",
-    "description": "Todas as rotas que o front do CineSenai espera (ver ROTAS.md). Pré-requisito: usuário ADMIN admin@cinesenai.com / 123456. Rode na ordem das pastas: os ids criados ficam salvos nas variáveis da coleção.",
+    "description": "Todas as rotas que o front do CineSenai espera (ver ROTAS.md). Pré-requisito: usuário ADMIN admin@cinesenai.com / 123456. Rode na ordem das pastas: os ids criados ficam salvos nas variáveis da coleção. Só as rotas DELETE pedem ADMIN.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -182,7 +182,7 @@
           ]
         },
         {
-          "name": "Cadastrar filme (ADMIN)",
+          "name": "Cadastrar filme",
           "request": {
             "method": "POST",
             "header": [
@@ -257,7 +257,7 @@
           ]
         },
         {
-          "name": "Atualizar filme (ADMIN)",
+          "name": "Atualizar filme",
           "request": {
             "method": "PUT",
             "header": [
@@ -300,7 +300,7 @@
           ]
         },
         {
-          "name": "Upload de imagem (ADMIN)",
+          "name": "Upload de imagem",
           "request": {
             "method": "POST",
             "header": [],
@@ -340,7 +340,7 @@
           ]
         },
         {
-          "name": "Remover imagem (ADMIN)",
+          "name": "Remover imagem",
           "request": {
             "method": "DELETE",
             "header": [],
@@ -406,7 +406,7 @@
           ]
         },
         {
-          "name": "Cadastrar sala (ADMIN)",
+          "name": "Cadastrar sala",
           "request": {
             "method": "POST",
             "header": [
@@ -486,7 +486,7 @@
       "name": "4 - Sessões",
       "item": [
         {
-          "name": "Cadastrar sessão (ADMIN)",
+          "name": "Cadastrar sessão",
           "request": {
             "method": "POST",
             "header": [
@@ -1040,7 +1040,7 @@
       ]
     },
     {
-      "name": "8 - Limpeza (ADMIN)",
+      "name": "8 - Limpeza (DELETE = ADMIN)",
       "item": [
         {
           "name": "Deletar sessão",

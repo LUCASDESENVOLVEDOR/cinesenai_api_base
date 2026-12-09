@@ -4,7 +4,8 @@ API base em **.NET 10** para o projeto **CineSenai**. Ela já vem com:
 
 - 🔐 **Login com JWT** (token com validade de 10h)
 - 📘 **Swagger** com o botão **Authorize** (cadeado) para testar rotas protegidas
-- 👤 **CRUD de Usuário pronto**, que serve de modelo para vocês criarem os outros (Filme, Sala, Sessão…)
+- 👤 **CRUD de Usuário pronto**
+- 🎬 **Módulo de Filmes pronto** (CRUD + upload de pôster), que serve de modelo para vocês criarem os outros (Sala, Sessão…)
 
 > 🗺️ **Missão de vocês:** criar as rotas que o front usa. Está tudo em **[ROTAS.md](ROTAS.md)**.
 
@@ -15,12 +16,13 @@ API base em **.NET 10** para o projeto **CineSenai**. Ela já vem com:
 ```
 API_CINESENAI/
 ├── Contexts/        → CineSenaiContext (a "ponte" com o banco)
-├── Controllers/     → as rotas da API (AuthController, UsuarioController)
+├── Controllers/     → as rotas da API (AuthController, UsuarioController, FilmeController)
 ├── DTO/             → o que entra e sai da API (sem expor a senha)
 ├── Interfaces/      → os contratos (o QUE cada repositório faz)
 ├── Models/          → as classes que representam as tabelas
 ├── Repositories/    → as consultas no banco (o COMO)
 ├── postman/         → coleção para testar no Postman
+├── wwwroot/imagens/ → pôsteres enviados pelo upload
 ├── Program.cs       → configuração: banco, JWT, Swagger, injeção de dependência
 ├── ROTAS.md         → mapa de rotas que o front espera
 └── appsettings.json → connection string e chave do JWT
@@ -108,9 +110,18 @@ O Swagger abre em **http://localhost:5046/swagger**.
 | POST | `/api/auth/cadastro` | 🌐 livre | Cadastro público (cargo `USUARIO`) → `{ token, nome, cargo }` |
 | GET | `/api/Usuario` | 🔑 token | Lista todos |
 | GET | `/api/Usuario/{id}` | 🔑 token | Busca por Id |
-| POST | `/api/Usuario` | 👑 ADMIN | Cadastra escolhendo o cargo |
+| POST | `/api/Usuario` | 🌐 livre | Cadastra escolhendo o cargo |
 | PUT | `/api/Usuario/{id}` | 🔑 token | Atualiza |
 | DELETE | `/api/Usuario/{id}` | 👑 ADMIN | Apaga |
+| GET | `/api/filmes` | 🌐 livre | Lista os filmes |
+| GET | `/api/filmes/{id}` | 🌐 livre | Busca por Id |
+| POST | `/api/filmes` | 🌐 livre | Cadastra |
+| PUT | `/api/filmes/{id}` | 🌐 livre | Atualiza |
+| DELETE | `/api/filmes/{id}` | 👑 ADMIN | Apaga |
+| POST | `/api/filmes/{id}/imagem` | 🌐 livre | Upload do pôster (form-data, campo `imagem`) |
+| DELETE | `/api/filmes/{id}/imagem` | 🌐 livre | Remove o pôster |
+
+> 🔓 Só as rotas **DELETE** pedem ADMIN.
 
 > ⚠️ Todo erro volta como `{ "mensagem": "..." }` — é esse texto que o front mostra na tela.
 
@@ -141,17 +152,17 @@ dotnet ef dbcontext scaffold "Name=ConnectionStrings:CineSenai" Microsoft.Entity
 
 ---
 
-## 🛠️ Criando um CRUD novo (ex.: Filme)
+## 🛠️ Criando um CRUD novo (ex.: Sala)
 
 Siga a mesma receita do Usuário (rotas, bodies e respostas estão no **[ROTAS.md](ROTAS.md)**):
 
-1. **Interface** → `Interfaces/IFilmeRepository.cs` (os métodos do CRUD)
-2. **Repository** → `Repositories/FilmeRepository.cs` (implementa usando o `_context.Filmes`)
+1. **Interface** → `Interfaces/ISalaRepository.cs` (os métodos do CRUD)
+2. **Repository** → `Repositories/SalaRepository.cs` (implementa usando o `_context.Salas`)
 3. **Registrar** no `Program.cs`:
    ```csharp
-   builder.Services.AddScoped<IFilmeRepository, FilmeRepository>();
+   builder.Services.AddScoped<ISalaRepository, SalaRepository>();
    ```
-4. **Controller** → `Controllers/FilmeController.cs` (as rotas)
+4. **Controller** → `Controllers/SalaController.cs` (as rotas) — copie a estrutura do `FilmeController`
    > 💡 O `Id` das tabelas é `Guid` e o banco não gera sozinho: use `Guid.NewGuid()` no cadastro.
 5. Rodar e testar no Swagger ✅
 

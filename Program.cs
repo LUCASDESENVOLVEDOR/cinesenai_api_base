@@ -35,6 +35,7 @@ builder.Services.AddDbContext<CineSenaiContext>(options =>
 
 // Repositórios (injeção de dependência)
 builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
+builder.Services.AddScoped<IFilmeRepository, FilmeRepository>();
 
 // JWT: ensina a API a conferir o token
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -61,6 +62,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseStaticFiles(); // serve as imagens de wwwroot/imagens
 
 app.UseAuthentication();
 app.UseAuthorization();

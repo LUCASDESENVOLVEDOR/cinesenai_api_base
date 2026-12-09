@@ -42,7 +42,7 @@ namespace API_CINESENAI.Controllers
 
         // POST api/usuario  (o cadastro público fica no AuthController)
         [HttpPost]
-        [Authorize(Roles = "ADMIN")] // admin cadastra usuário escolhendo o cargo
+        [AllowAnonymous] // aberto: cadastra escolhendo o cargo
         public IActionResult Cadastrar(UsuarioCadastroDTO dto)
         {
             if (_usuarioRepository.BuscarPorEmail(dto.Email) != null)

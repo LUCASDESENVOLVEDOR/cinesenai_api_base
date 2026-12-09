@@ -1,5 +1,10 @@
 # Changelog
 
+## V1.04.000 — 09/12/2026 19:15
+- Módulo de **Filmes** completo: `IFilmeRepository`, `FilmeRepository`, `FilmeDTO` e `FilmeController` (CRUD, 409 no DELETE com sessões, upload e remoção do pôster em `wwwroot/imagens`).
+- `Program.cs`: registra o `IFilmeRepository` e liga o `app.UseStaticFiles()`.
+- Permissões: só as rotas **DELETE** pedem ADMIN; `POST /api/Usuario` agora é aberto. `ROTAS.md`, README e coleção do Postman atualizados.
+
 ## V1.03.004 — 08/12/2026 19:30
 - `ROTAS.md`: dica no bloco Admin reaproveitando a busca e a conversão da reserva em `GET /api/admin/reservas`.
 
