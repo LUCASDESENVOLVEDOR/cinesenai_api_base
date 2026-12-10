@@ -5,7 +5,10 @@ API base em **.NET 10** para o projeto **CineSenai**. Ela já vem com:
 - 🔐 **Login com JWT** (token com validade de 10h)
 - 📘 **Swagger** com o botão **Authorize** (cadeado) para testar rotas protegidas
 - 👤 **CRUD de Usuário pronto**
-- 🎬 **Módulo de Filmes pronto** (CRUD + upload de pôster), que serve de modelo para vocês criarem os outros (Sala, Sessão…)
+- 🎬 **Filmes pronto** (CRUD + upload de pôster)
+- 🏛️ **Salas pronto** (gera os assentos automaticamente)
+
+Eles servem de modelo para vocês criarem os outros (Sessão, Reserva…)
 
 > 🗺️ **Missão de vocês:** criar as rotas que o front usa. Está tudo em **[ROTAS.md](ROTAS.md)**.
 
@@ -16,7 +19,7 @@ API base em **.NET 10** para o projeto **CineSenai**. Ela já vem com:
 ```
 API_CINESENAI/
 ├── Contexts/        → CineSenaiContext (a "ponte" com o banco)
-├── Controllers/     → as rotas da API (AuthController, UsuarioController, FilmeController)
+├── Controllers/     → as rotas da API (AuthController, UsuarioController, FilmeController, SalaController)
 ├── DTO/             → o que entra e sai da API (sem expor a senha)
 ├── Interfaces/      → os contratos (o QUE cada repositório faz)
 ├── Models/          → as classes que representam as tabelas
@@ -120,6 +123,10 @@ O Swagger abre em **http://localhost:5046/swagger**.
 | DELETE | `/api/filmes/{id}` | 👑 ADMIN | Apaga |
 | POST | `/api/filmes/{id}/imagem` | 🌐 livre | Upload do pôster (form-data, campo `imagem`) |
 | DELETE | `/api/filmes/{id}/imagem` | 🌐 livre | Remove o pôster |
+| GET | `/api/salas` | 🌐 livre | Lista as salas |
+| GET | `/api/salas/{id}` | 🌐 livre | Busca por Id |
+| POST | `/api/salas` | 🌐 livre | Cadastra e gera os assentos (A1, A2…) |
+| DELETE | `/api/salas/{id}` | 👑 ADMIN | Apaga (409 se tiver sessões) |
 
 > 🔓 Só as rotas **DELETE** pedem ADMIN.
 
@@ -152,17 +159,17 @@ dotnet ef dbcontext scaffold "Name=ConnectionStrings:CineSenai" Microsoft.Entity
 
 ---
 
-## 🛠️ Criando um CRUD novo (ex.: Sala)
+## 🛠️ Criando um CRUD novo (ex.: Sessão)
 
 Siga a mesma receita do Usuário (rotas, bodies e respostas estão no **[ROTAS.md](ROTAS.md)**):
 
-1. **Interface** → `Interfaces/ISalaRepository.cs` (os métodos do CRUD)
-2. **Repository** → `Repositories/SalaRepository.cs` (implementa usando o `_context.Salas`)
+1. **Interface** → `Interfaces/ISessaoRepository.cs` (os métodos do CRUD)
+2. **Repository** → `Repositories/SessaoRepository.cs` (implementa usando o `_context.Sessoes`)
 3. **Registrar** no `Program.cs`:
    ```csharp
-   builder.Services.AddScoped<ISalaRepository, SalaRepository>();
+   builder.Services.AddScoped<ISessaoRepository, SessaoRepository>();
    ```
-4. **Controller** → `Controllers/SalaController.cs` (as rotas) — copie a estrutura do `FilmeController`
+4. **Controller** → `Controllers/SessaoController.cs` (as rotas) — copie a estrutura do `FilmeController` e do `SalaController`
    > 💡 O `Id` das tabelas é `Guid` e o banco não gera sozinho: use `Guid.NewGuid()` no cadastro.
 5. Rodar e testar no Swagger ✅
 

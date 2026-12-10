@@ -36,6 +36,7 @@ builder.Services.AddDbContext<CineSenaiContext>(options =>
 // Repositórios (injeção de dependência)
 builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
 builder.Services.AddScoped<IFilmeRepository, FilmeRepository>();
+builder.Services.AddScoped<ISalaRepository, SalaRepository>();
 
 // JWT: ensina a API a conferir o token
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)

@@ -1,5 +1,11 @@
 # Changelog
 
+## V1.05.000 — 10/12/2026 20:15
+- Módulo de **Salas** completo: `ISalaRepository`, `SalaRepository`, `SalaDTO` e `SalaController`.
+- `POST /api/salas` calcula `totalAssentos` e gera os assentos (fileiras A–Z × números) na mesma gravação; valida 1 a 26 fileiras e nome repetido (409).
+- `DELETE /api/salas/{id}` (ADMIN) devolve 409 se a sala tiver sessões; os assentos saem em cascata.
+- `Program.cs` registra o `ISalaRepository`. `ROTAS.md` e README atualizados.
+
 ## V1.04.000 — 09/12/2026 19:15
 - Módulo de **Filmes** completo: `IFilmeRepository`, `FilmeRepository`, `FilmeDTO` e `FilmeController` (CRUD, 409 no DELETE com sessões, upload e remoção do pôster em `wwwroot/imagens`).
 - `Program.cs`: registra o `IFilmeRepository` e liga o `app.UseStaticFiles()`.

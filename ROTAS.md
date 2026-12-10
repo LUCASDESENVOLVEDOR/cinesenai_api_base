@@ -3,7 +3,7 @@
 Este é o **contrato** entre a API e o front-end do CineSenai.
 O front já está pronto e chama exatamente estas rotas, então a missão de vocês é criar cada uma **com a URL, o body e a resposta iguais aos daqui**.
 
-> ✅ **Já vem pronto na base:** Auth (login e cadastro), o CRUD de Usuário e o módulo de **Filmes** completo (com upload de imagem) — use como modelo.
+> ✅ **Já vem pronto na base:** Auth (login e cadastro), o CRUD de Usuário, **Filmes** (com upload de imagem) e **Salas** (com geração dos assentos) — use como modelo.
 >
 > 🔓 **Permissões:** só as rotas **DELETE** pedem ADMIN. As outras são abertas (🌐), menos as que precisam saber **quem é o usuário** (🔑: reservas e avaliar filme).
 
@@ -188,19 +188,21 @@ namespace API_CINESENAI.DTO
 
 ---
 
-## 🏛️ 4. Salas
+## 🏛️ 4. Salas — ✅ PRONTO
 
 **Arquivos:**
-- [ ] `Interfaces/ISalaRepository.cs`
-- [ ] `Repositories/SalaRepository.cs`
-- [ ] `DTO/SalaDTO.cs` (código abaixo)
-- [ ] `Controllers/SalaController.cs` → `[Route("api/salas")]`
+- [x] `Interfaces/ISalaRepository.cs`
+- [x] `Repositories/SalaRepository.cs`
+- [x] `DTO/SalaDTO.cs` (código abaixo)
+- [x] `Controllers/SalaController.cs` → `[Route("api/salas")]`
+
+> 💡 Veja no `SalaRepository.Cadastrar` como os assentos são gerados com dois `for`, e no `SalaController` as validações (1 a 26 fileiras, nome repetido → 409).
 
 | Método | Rota | Acesso | Body | Resposta |
 |---|---|---|---|---|
 | GET | `/api/salas` | 🌐 | — | `200` `[Sala]` |
 | GET | `/api/salas/{id}` | 🌐 | — | `200` `Sala` · `404` |
-| POST | `/api/salas` | 🌐 | `{ nome, fileiras, assentosPorFileira }` | `201` `Sala` |
+| POST | `/api/salas` | 🌐 | `{ nome, fileiras, assentosPorFileira }` | `201` `Sala` · `400` · `409` nome repetido |
 | DELETE | `/api/salas/{id}` | 👑 | — | `204` · `404` · `409` se tiver sessões |
 
 **Sala:**
@@ -538,7 +540,7 @@ return reservas.Select(ParaResposta).ToList();
 ## 🧭 Ordem sugerida
 
 ```
-Auth ✅ → Filmes ✅ → Salas → Sessões → Reservas → Avaliações → Admin
+Auth ✅ → Filmes ✅ → Salas ✅ → Sessões → Reservas → Avaliações → Admin
 ```
 Cada etapa depende da anterior (sessão precisa de filme e sala, reserva precisa de sessão…).
 
