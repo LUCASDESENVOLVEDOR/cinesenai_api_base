@@ -41,7 +41,7 @@ namespace API_CINESENAI.Repositories
         public void Cadastrar(Salas sala)
         {
             sala.Id = Guid.NewGuid();
-            sala.TotalAssentos = (short)(sala.Fileiras * sala.AssentosPorFileira);
+            // TotalAssentos NÃO é gravado: o banco calcula (fileiras * assentos por fileira)
 
             // Gera os assentos: fileiras A, B, C... e números 1, 2, 3...
             for (int f = 0; f < sala.Fileiras; f++)

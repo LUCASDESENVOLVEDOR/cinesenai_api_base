@@ -1,5 +1,8 @@
 # Changelog
 
+## V1.06.001 — 11/12/2026 19:55
+- Bug: `POST /api/salas` dava erro 500 porque `total_assentos` é coluna calculada no banco. O `SalaRepository` não grava mais o total e o novo `Contexts/CineSenaiContextAjustes.cs` marca a coluna como calculada (`HasComputedColumnSql`), fora do arquivo gerado pelo scaffold.
+
 ## V1.06.000 — 11/12/2026 19:30
 - API completa: **Sessões**, **Reservas**, **Avaliações** e **Admin** (todas as 26 rotas do front).
 - Sessões: filtros `?data=` e `?filmeId=`, mapa de assentos com `disponivel`, 409 para horário ocupado na sala e para DELETE com reservas.
