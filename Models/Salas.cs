@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace API_CINESENAI.Models;
 
@@ -13,6 +14,7 @@ public partial class Salas
 
     public byte AssentosPorFileira { get; set; }
 
+    [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
     public short TotalAssentos { get; set; }
 
     public virtual ICollection<Assentos> Assentos { get; set; } = new List<Assentos>();
