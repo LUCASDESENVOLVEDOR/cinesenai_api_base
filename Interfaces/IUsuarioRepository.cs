@@ -18,5 +18,7 @@ namespace API_CINESENAI.Interfaces
         void Atualizar(Guid id, Usuarios usuario, string senha);
 
         void Deletar(Guid id);
+
+        void Promover(Guid id);
     }
 }

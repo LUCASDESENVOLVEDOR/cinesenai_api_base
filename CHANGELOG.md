@@ -1,5 +1,13 @@
 # Changelog
 
+## V1.06.000 — 11/12/2026 19:30
+- API completa: **Sessões**, **Reservas**, **Avaliações** e **Admin** (todas as 26 rotas do front).
+- Sessões: filtros `?data=` e `?filmeId=`, mapa de assentos com `disponivel`, 409 para horário ocupado na sala e para DELETE com reservas.
+- Reservas: grava em `reservas` + `reserva_assentos`, valida assentos da sala e ocupados (409), cancela sem apagar (dono ou ADMIN, senão 403).
+- Avaliações: nota 1–5, uma por usuário (409), lista mais recentes primeiro.
+- Admin: todas as reservas, relatório (só ATIVAS, receita = preço × assentos) e promover usuário (`IUsuarioRepository.Promover`).
+- `DTO/Conversoes.cs` centraliza Model → DTO (datas com Z). Fluxo testado com 39 cenários em SQLite em memória.
+
 ## V1.05.000 — 10/12/2026 20:15
 - Módulo de **Salas** completo: `ISalaRepository`, `SalaRepository`, `SalaDTO` e `SalaController`.
 - `POST /api/salas` calcula `totalAssentos` e gera os assentos (fileiras A–Z × números) na mesma gravação; valida 1 a 26 fileiras e nome repetido (409).

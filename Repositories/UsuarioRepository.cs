@@ -92,5 +92,17 @@ namespace API_CINESENAI.Repositories
                 _context.SaveChanges();
             }
         }
+
+        // UPDATE usuarios SET cargo = 'ADMIN' WHERE id = @id
+        public void Promover(Guid id)
+        {
+            Usuarios? encontrado = _context.Usuarios.Find(id);
+
+            if (encontrado != null)
+            {
+                encontrado.Cargo = "ADMIN";
+                _context.SaveChanges();
+            }
+        }
     }
 }

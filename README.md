@@ -7,10 +7,9 @@ API base em **.NET 10** para o projeto **CineSenai**. Ela já vem com:
 - 👤 **CRUD de Usuário pronto**
 - 🎬 **Filmes pronto** (CRUD + upload de pôster)
 - 🏛️ **Salas pronto** (gera os assentos automaticamente)
+- 🕐 **Sessões, Reservas, Avaliações e Admin prontos** — a API atende todas as rotas do front
 
-Eles servem de modelo para vocês criarem os outros (Sessão, Reserva…)
-
-> 🗺️ **Missão de vocês:** criar as rotas que o front usa. Está tudo em **[ROTAS.md](ROTAS.md)**.
+> 🗺️ O mapa de todas as rotas, com body, resposta e explicação dos DTOs, está em **[ROTAS.md](ROTAS.md)**.
 
 ---
 
@@ -19,8 +18,8 @@ Eles servem de modelo para vocês criarem os outros (Sessão, Reserva…)
 ```
 API_CINESENAI/
 ├── Contexts/        → CineSenaiContext (a "ponte" com o banco)
-├── Controllers/     → as rotas da API (AuthController, UsuarioController, FilmeController, SalaController)
-├── DTO/             → o que entra e sai da API (sem expor a senha)
+├── Controllers/     → as rotas da API (Auth, Usuario, Filme, Sala, Sessao, Reserva, Avaliacao, Admin)
+├── DTO/             → o que entra e sai da API (+ Conversoes.cs: Model → DTO)
 ├── Interfaces/      → os contratos (o QUE cada repositório faz)
 ├── Models/          → as classes que representam as tabelas
 ├── Repositories/    → as consultas no banco (o COMO)
@@ -127,8 +126,21 @@ O Swagger abre em **http://localhost:5046/swagger**.
 | GET | `/api/salas/{id}` | 🌐 livre | Busca por Id |
 | POST | `/api/salas` | 🌐 livre | Cadastra e gera os assentos (A1, A2…) |
 | DELETE | `/api/salas/{id}` | 👑 ADMIN | Apaga (409 se tiver sessões) |
+| GET | `/api/sessoes?data=&filmeId=` | 🌐 livre | Lista (filtros opcionais) |
+| GET | `/api/sessoes/{id}` | 🌐 livre | Sessão com filme e sala |
+| GET | `/api/sessoes/{id}/assentos` | 🌐 livre | Mapa de assentos com `disponivel` |
+| POST | `/api/sessoes` | 🌐 livre | Cadastra (409 se a sala já tem sessão no horário) |
+| DELETE | `/api/sessoes/{id}` | 👑 ADMIN | Apaga (409 se tiver reservas) |
+| POST | `/api/reservas` | 🔑 token | Reserva assentos (409 se ocupado) |
+| GET | `/api/reservas/minhas` | 🔑 token | Reservas do usuário logado |
+| DELETE | `/api/reservas/{id}` | 🔑 token | Cancela (dono ou ADMIN) — não apaga |
+| GET | `/api/filmes/{id}/avaliacoes` | 🌐 livre | Avaliações do filme |
+| POST | `/api/filmes/{id}/avaliacoes` | 🔑 token | Avalia (nota 1 a 5, uma por usuário) |
+| GET | `/api/admin/reservas` | 🌐 livre | Todas as reservas |
+| GET | `/api/admin/relatorios` | 🌐 livre | Total de reservas ativas, receita e reservas por filme |
+| PATCH | `/api/admin/usuarios/{id}/promover` | 🌐 livre | Muda o cargo para ADMIN |
 
-> 🔓 Só as rotas **DELETE** pedem ADMIN.
+> 🔓 Só as rotas **DELETE** pedem ADMIN. Reservas e avaliar filme pedem token (🔑), porque precisam saber quem é o usuário.
 
 > ⚠️ Todo erro volta como `{ "mensagem": "..." }` — é esse texto que o front mostra na tela.
 

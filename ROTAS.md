@@ -3,7 +3,9 @@
 Este é o **contrato** entre a API e o front-end do CineSenai.
 O front já está pronto e chama exatamente estas rotas, então a missão de vocês é criar cada uma **com a URL, o body e a resposta iguais aos daqui**.
 
-> ✅ **Já vem pronto na base:** Auth (login e cadastro), o CRUD de Usuário, **Filmes** (com upload de imagem) e **Salas** (com geração dos assentos) — use como modelo.
+> ✅ **A API está completa:** as 26 rotas do front estão programadas (Auth, Filmes, Salas, Sessões, Reservas, Avaliações e Admin), mais o CRUD de Usuário. Use este mapa para estudar cada parte.
+>
+> 💡 As conversões Model → DTO usadas em Sessões, Reservas, Avaliações e Admin ficam juntas em `DTO/Conversoes.cs`.
 >
 > 🔓 **Permissões:** só as rotas **DELETE** pedem ADMIN. As outras são abertas (🌐), menos as que precisam saber **quem é o usuário** (🔑: reservas e avaliar filme).
 
@@ -138,18 +140,18 @@ namespace API_CINESENAI.DTO
 
 ---
 
-## ⭐ 3. Avaliações
+## ⭐ 3. Avaliações — ✅ PRONTO
 
 **Arquivos:**
-- [ ] `Interfaces/IAvaliacaoRepository.cs`
-- [ ] `Repositories/AvaliacaoRepository.cs`
-- [ ] `DTO/AvaliacaoDTO.cs` (código abaixo)
-- [ ] `Controllers/AvaliacaoController.cs` → `[Route("api/filmes/{filmeId}/avaliacoes")]`
+- [x] `Interfaces/IAvaliacaoRepository.cs`
+- [x] `Repositories/AvaliacaoRepository.cs`
+- [x] `DTO/AvaliacaoDTO.cs` (código abaixo)
+- [x] `Controllers/AvaliacaoController.cs` → `[Route("api/filmes/{filmeId}/avaliacoes")]`
 
 | Método | Rota | Acesso | Body | Resposta |
 |---|---|---|---|---|
 | GET | `/api/filmes/{filmeId}/avaliacoes` | 🌐 | — | `200` `[Avaliacao]` (mais recentes primeiro) |
-| POST | `/api/filmes/{filmeId}/avaliacoes` | 🔑 | `{ nota, comentario }` | `201` `Avaliacao` · `400` nota fora de 1–5 · `404` |
+| POST | `/api/filmes/{filmeId}/avaliacoes` | 🔑 | `{ nota, comentario }` | `201` `Avaliacao` · `400` nota fora de 1–5 · `404` · `409` já avaliou |
 
 **Avaliacao:**
 ```json
@@ -242,13 +244,13 @@ namespace API_CINESENAI.DTO
 
 ---
 
-## 🕐 5. Sessões
+## 🕐 5. Sessões — ✅ PRONTO
 
 **Arquivos:**
-- [ ] `Interfaces/ISessaoRepository.cs`
-- [ ] `Repositories/SessaoRepository.cs`
-- [ ] `DTO/SessaoDTO.cs` e `DTO/AssentoDTO.cs` (código abaixo)
-- [ ] `Controllers/SessaoController.cs` → `[Route("api/sessoes")]`
+- [x] `Interfaces/ISessaoRepository.cs`
+- [x] `Repositories/SessaoRepository.cs`
+- [x] `DTO/SessaoDTO.cs` e `DTO/AssentoDTO.cs` (código abaixo)
+- [x] `Controllers/SessaoController.cs` → `[Route("api/sessoes")]`
 
 | Método | Rota | Acesso | Body | Resposta |
 |---|---|---|---|---|
@@ -256,8 +258,8 @@ namespace API_CINESENAI.DTO
 | GET | `/api/sessoes?filmeId={id}` | 🌐 | — | `200` `[SessaoCompleta]` do filme |
 | GET | `/api/sessoes/{id}` | 🌐 | — | `200` `SessaoCompleta` · `404` |
 | GET | `/api/sessoes/{id}/assentos` | 🌐 | — | `200` `[Assento]` com `disponivel` |
-| POST | `/api/sessoes` | 🌐 | `{ filmeId, salaId, inicio, fim, preco }` | `201` `SessaoCompleta` · `404` filme/sala |
-| DELETE | `/api/sessoes/{id}` | 👑 | — | `204` · `404` |
+| POST | `/api/sessoes` | 🌐 | `{ filmeId, salaId, inicio, fim, preco }` | `201` `SessaoCompleta` · `400` · `404` filme/sala · `409` horário ocupado na sala |
+| DELETE | `/api/sessoes/{id}` | 👑 | — | `204` · `404` · `409` se tiver reservas |
 
 **SessaoCompleta** (filme e sala vêm **dentro** da sessão — use `.Include()`):
 ```json
@@ -357,17 +359,17 @@ public static SessaoCompletaDTO ParaResposta(Sessoes s) => new()
 
 ---
 
-## 🎟️ 6. Reservas
+## 🎟️ 6. Reservas — ✅ PRONTO
 
 **Arquivos:**
-- [ ] `Interfaces/IReservaRepository.cs`
-- [ ] `Repositories/ReservaRepository.cs`
-- [ ] `DTO/ReservaDTO.cs` (código abaixo)
-- [ ] `Controllers/ReservaController.cs` → `[Route("api/reservas")]`
+- [x] `Interfaces/IReservaRepository.cs`
+- [x] `Repositories/ReservaRepository.cs`
+- [x] `DTO/ReservaDTO.cs` (código abaixo)
+- [x] `Controllers/ReservaController.cs` → `[Route("api/reservas")]`
 
 | Método | Rota | Acesso | Body | Resposta |
 |---|---|---|---|---|
-| POST | `/api/reservas` | 🔑 | `{ sessaoId, assentoIds: [guid, ...] }` | `201` `ReservaCompleta` · `400` sem assentos · `409` assento ocupado |
+| POST | `/api/reservas` | 🔑 | `{ sessaoId, assentoIds: [guid, ...] }` | `201` `ReservaCompleta` · `400` sem assentos ou assento de outra sala · `404` sessão · `409` assento ocupado |
 | GET | `/api/reservas/minhas` | 🔑 | — | `200` `[ReservaCompleta]` do usuário do token |
 | DELETE | `/api/reservas/{id}` | 🔑 | — | `204` · `403` se não for dono nem ADMIN · `404` |
 
@@ -463,11 +465,11 @@ public static ReservaCompletaDTO ParaResposta(Reservas r) => new()
 
 ---
 
-## 👑 7. Admin
+## 👑 7. Admin — ✅ PRONTO
 
 **Arquivos:**
-- [ ] `Controllers/AdminController.cs` → `[Route("api/admin")]` (rotas abertas, sem `[Authorize]`)
-- [ ] `DTO/RelatorioDTO.cs` (código abaixo)
+- [x] `Controllers/AdminController.cs` → `[Route("api/admin")]` (rotas abertas, sem `[Authorize]`)
+- [x] `DTO/RelatorioDTO.cs` (código abaixo)
 - (reaproveita os repositórios de Reserva, Filme e Usuário)
 
 | Método | Rota | Acesso | Body | Resposta |
@@ -540,7 +542,7 @@ return reservas.Select(ParaResposta).ToList();
 ## 🧭 Ordem sugerida
 
 ```
-Auth ✅ → Filmes ✅ → Salas ✅ → Sessões → Reservas → Avaliações → Admin
+Auth ✅ → Filmes ✅ → Salas ✅ → Sessões ✅ → Reservas ✅ → Avaliações ✅ → Admin ✅
 ```
 Cada etapa depende da anterior (sessão precisa de filme e sala, reserva precisa de sessão…).
 
