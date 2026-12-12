@@ -105,7 +105,7 @@ O SQLite fica no arquivo **`cinesenai-local.db`**, na pasta do projeto. Na prime
 | admin@cinesenai.com | 123456 | ADMIN |
 | user@cinesenai.com | 123456 | USUARIO |
 
-Também vêm 5 filmes, 2 salas (com os assentos) e sessões de hoje e de amanhã.
+Também vêm 15 filmes (de todos os gêneros, com pôster), 2 salas (com os assentos) e sessões de hoje e de amanhã.
 Para recomeçar do zero, pare a API e apague o `cinesenai-local.db`. Ao subir de novo, ele é recriado.
 
 > ⚠️ Os dados do SQLite ficam **só na sua máquina** e não vão para o SQL Server. O console mostra qual banco está em uso quando a API sobe.

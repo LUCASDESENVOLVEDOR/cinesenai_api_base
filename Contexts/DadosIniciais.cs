@@ -29,6 +29,22 @@ public static class DadosIniciais
         var parasita = new Filmes { Id = Guid.NewGuid(), Titulo = "Parasita", Genero = "SUSPENSE", DuracaoMinutos = 132, UrlPoster = Poster("7IiTTgloJzvGI1TAYymCfbfl3vT"), Descricao = "Uma família pobre se infiltra na casa de uma família rica." };
         db.Filmes.AddRange(duna, divertida, oppenheimer, interestelar, parasita);
 
+        // Mais filmes, um pouco de cada gênero
+        Filmes Filme(string titulo, string genero, short duracao, string poster, string descricao) =>
+            new() { Id = Guid.NewGuid(), Titulo = titulo, Genero = genero, DuracaoMinutos = duracao, UrlPoster = Poster(poster), Descricao = descricao };
+
+        db.Filmes.AddRange(
+            Filme("Batman: O Cavaleiro das Trevas", "ACAO", 152, "qJ2tW6WMUDux911r6m7haRef0WH", "Batman enfrenta o Coringa, que mergulha Gotham no caos."),
+            Filme("Top Gun: Maverick", "ACAO", 131, "62HCnUTziyWcpDaBO2i1DX17ljH", "Maverick volta para treinar uma nova geração de pilotos em uma missão arriscada."),
+            Filme("Barbie", "COMEDIA", 114, "iuFNMS8U5cb6xfzi51Dbkovj7vM", "Barbie deixa a Barbieland e descobre o mundo real."),
+            Filme("Se Beber, Não Case!", "COMEDIA", 100, "uluhlXubGu1VxU63X9VHCLWDAYP", "Três amigos acordam em Las Vegas sem lembrar da noite anterior e sem o noivo."),
+            Filme("Homem-Aranha: Através do Aranhaverso", "ANIMACAO", 140, "8Vt6mWEReuy4Of61Lnj5Xj704m8", "Miles Morales atravessa o Multiverso e encontra outros Homens-Aranha."),
+            Filme("Gato de Botas 2: O Último Pedido", "ANIMACAO", 103, "kuf6dutpsT0vSVehic3EZIqkOBt", "O Gato de Botas parte em busca de uma estrela para recuperar suas vidas."),
+            Filme("Matrix", "FICCAO_CIENTIFICA", 136, "f89U3ADr1oiB1s9GkdPOEpXUk5H", "Neo descobre que o mundo em que vive é uma simulação."),
+            Filme("Avatar: O Caminho da Água", "FICCAO_CIENTIFICA", 192, "t6HIqrRAclMCA60NsSmeqe9RmNV", "Jake Sully e sua família buscam refúgio entre os povos dos oceanos de Pandora."),
+            Filme("Coringa", "DRAMA", 122, "udDclJoHjfjb8Ekgsd4FDteOkCU", "Arthur Fleck, um comediante fracassado, mergulha na loucura em Gotham."),
+            Filme("Corra!", "SUSPENSE", 104, "tFXcEccSQMf3lfhfXKSU9iRBpa3", "Um jovem visita a família da namorada e descobre um segredo perturbador."));
+
         // Salas com os assentos gerados (A1, A2... B1...)
         Salas NovaSala(string nome, byte fileiras, byte porFileira)
         {

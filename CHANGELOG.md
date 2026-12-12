@@ -1,5 +1,8 @@
 # Changelog
 
+## V1.07.002 — 12/12/2026 15:45
+- Mock: +10 filmes com pôster (Batman, Top Gun: Maverick, Barbie, Se Beber Não Case, Aranhaverso, Gato de Botas 2, Matrix, Avatar 2, Coringa, Corra!), cobrindo os 6 gêneros do front. Total: 15 filmes.
+
 ## V1.07.001 — 12/12/2026 15:35
 - Padrão agora é **só o mock** (SQLite local). O SQL Server só é tentado com `Banco:UsarBancoProducao = 1` (e, se estiver fora, cai no SQLite). Substitui a chave `Banco:Modo`.
 
