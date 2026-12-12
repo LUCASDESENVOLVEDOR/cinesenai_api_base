@@ -29,14 +29,12 @@ builder.Services.AddSwaggerGen(options =>
     });
 });
 
-// Banco: "Banco:Modo" no appsettings.json
-//   Auto      -> tenta o SQL Server; se estiver fora, usa o SQLite local
-//   SqlServer -> sempre SQL Server (connection string "CineSenai")
-//   Sqlite    -> sempre o SQLite local (arquivo cinesenai-local.db, com dados de exemplo)
+// Banco: "Banco:UsarBancoProducao" no appsettings.json
+//   0 (padrão) -> só o mock: SQLite local (arquivo cinesenai-local.db, com dados de exemplo)
+//   1          -> tenta o SQL Server (connection string "CineSenai"); se estiver fora, usa o SQLite
 string connectionString = builder.Configuration.GetConnectionString("CineSenai")!;
-string modoBanco = builder.Configuration["Banco:Modo"] ?? "Auto";
-bool usarSqlite = modoBanco.Equals("Sqlite", StringComparison.OrdinalIgnoreCase)
-    || (modoBanco.Equals("Auto", StringComparison.OrdinalIgnoreCase) && !SqlServerDisponivel(connectionString));
+bool usarBancoProducao = builder.Configuration.GetValue<int>("Banco:UsarBancoProducao") == 1;
+bool usarSqlite = !usarBancoProducao || !SqlServerDisponivel(connectionString);
 string caminhoSqlite = Path.Combine(builder.Environment.ContentRootPath, "cinesenai-local.db");
 
 builder.Services.AddDbContext<CineSenaiContext>(options =>

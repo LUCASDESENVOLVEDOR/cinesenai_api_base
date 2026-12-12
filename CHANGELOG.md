@@ -1,5 +1,8 @@
 # Changelog
 
+## V1.07.001 — 12/12/2026 15:35
+- Padrão agora é **só o mock** (SQLite local). O SQL Server só é tentado com `Banco:UsarBancoProducao = 1` (e, se estiver fora, cai no SQLite). Substitui a chave `Banco:Modo`.
+
 ## V1.07.000 — 12/12/2026 15:30
 - Banco reserva: com `Banco:Modo = Auto` (padrão), se o SQL Server estiver fora a API usa um **SQLite local** (`cinesenai-local.db`); modos `SqlServer` e `Sqlite` forçam um dos dois.
 - `Contexts/DadosIniciais.cs`: dados de exemplo no SQLite (admin e usuário com senha 123456, 5 filmes, 2 salas com assentos, sessões de hoje e amanhã).

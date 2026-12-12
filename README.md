@@ -83,15 +83,20 @@ UPDATE usuarios SET cargo = 'ADMIN' WHERE email = 'admin@cinesenai.com';
 
 > 🔒 A senha **nunca** é salva como texto: a API grava só o hash na coluna `senha_hash`.
 
-### 🗄️ Sem SQL Server? A API usa um SQLite local
+### 🗄️ Banco: mock local (SQLite) ou SQL Server
 
-No `appsettings.json`, a chave `Banco:Modo` escolhe o banco:
+No `appsettings.json`, a chave `Banco:UsarBancoProducao` escolhe o banco:
 
-| Modo | O que faz |
+| Valor | O que faz |
 |---|---|
-| `Auto` (padrão) | Tenta o SQL Server da connection string `CineSenai`. Se ele estiver **fora**, usa o SQLite local |
-| `SqlServer` | Sempre o SQL Server |
-| `Sqlite` | Sempre o SQLite local |
+| `0` (padrão) | Usa **só o mock**: um SQLite local com dados de exemplo, sem precisar de SQL Server |
+| `1` | Tenta o SQL Server da connection string `CineSenai`. Se ele estiver **fora**, cai no SQLite local |
+
+```json
+"Banco": {
+  "UsarBancoProducao": 0
+}
+```
 
 O SQLite fica no arquivo **`cinesenai-local.db`**, na pasta do projeto. Na primeira vez ele é criado já com dados de exemplo, e tudo que vocês cadastrarem fica salvo nele:
 
