@@ -4,3 +4,4 @@ obj/
 *.user
 *.Backup.tmp
 appsettings.*.local.json
+cinesenai-local.db*

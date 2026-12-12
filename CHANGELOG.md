@@ -1,5 +1,11 @@
 # Changelog
 
+## V1.07.000 — 12/12/2026 15:30
+- Banco reserva: com `Banco:Modo = Auto` (padrão), se o SQL Server estiver fora a API usa um **SQLite local** (`cinesenai-local.db`); modos `SqlServer` e `Sqlite` forçam um dos dois.
+- `Contexts/DadosIniciais.cs`: dados de exemplo no SQLite (admin e usuário com senha 123456, 5 filmes, 2 salas com assentos, sessões de hoje e amanhã).
+- `Contexts/CineSenaiContextSqlite.cs`: no SQLite, `total_assentos` também é calculado pelo banco.
+- Pacote `Microsoft.EntityFrameworkCore.Sqlite`; `cinesenai-local.db` no `.gitignore`. README atualizado.
+
 ## V1.06.001 — 11/12/2026 19:55
 - Bug: `POST /api/salas` dava erro 500 porque `total_assentos` é coluna calculada no banco. O `SalaRepository` não grava mais o total e o novo `Contexts/CineSenaiContextAjustes.cs` marca a coluna como calculada (`HasComputedColumnSql`), fora do arquivo gerado pelo scaffold.
 

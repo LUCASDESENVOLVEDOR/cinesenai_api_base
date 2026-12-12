@@ -83,6 +83,28 @@ UPDATE usuarios SET cargo = 'ADMIN' WHERE email = 'admin@cinesenai.com';
 
 > 🔒 A senha **nunca** é salva como texto: a API grava só o hash na coluna `senha_hash`.
 
+### 🗄️ Sem SQL Server? A API usa um SQLite local
+
+No `appsettings.json`, a chave `Banco:Modo` escolhe o banco:
+
+| Modo | O que faz |
+|---|---|
+| `Auto` (padrão) | Tenta o SQL Server da connection string `CineSenai`. Se ele estiver **fora**, usa o SQLite local |
+| `SqlServer` | Sempre o SQL Server |
+| `Sqlite` | Sempre o SQLite local |
+
+O SQLite fica no arquivo **`cinesenai-local.db`**, na pasta do projeto. Na primeira vez ele é criado já com dados de exemplo, e tudo que vocês cadastrarem fica salvo nele:
+
+| Login | Senha | Cargo |
+|---|---|---|
+| admin@cinesenai.com | 123456 | ADMIN |
+| user@cinesenai.com | 123456 | USUARIO |
+
+Também vêm 5 filmes, 2 salas (com os assentos) e sessões de hoje e de amanhã.
+Para recomeçar do zero, pare a API e apague o `cinesenai-local.db`. Ao subir de novo, ele é recriado.
+
+> ⚠️ Os dados do SQLite ficam **só na sua máquina** e não vão para o SQL Server. O console mostra qual banco está em uso quando a API sobe.
+
 ### 4. Rodar a API
 ```bash
 dotnet restore
