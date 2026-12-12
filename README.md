@@ -98,14 +98,22 @@ No `appsettings.json`, a chave `Banco:UsarBancoProducao` escolhe o banco:
 }
 ```
 
-O SQLite fica no arquivo **`cinesenai-local.db`**, na pasta do projeto. Na primeira vez ele é criado já com dados de exemplo, e tudo que vocês cadastrarem fica salvo nele:
+O SQLite fica no arquivo **`cinesenai-local.db`**, na pasta do projeto. Na primeira vez ele é criado já com dados de exemplo, e tudo que vocês cadastrarem fica salvo nele.
 
-| Login | Senha | Cargo |
-|---|---|---|
-| admin@cinesenai.com | 123456 | ADMIN |
-| user@cinesenai.com | 123456 | USUARIO |
+**Logins de teste** (todos com a senha `123456`):
 
-Também vêm 15 filmes (de todos os gêneros, com pôster), 2 salas (com os assentos) e sessões de hoje e de amanhã.
+| E-mail | Cargo |
+|---|---|
+| admin@cinesenai.com | ADMIN |
+| juliana@cinesenai.com | ADMIN |
+| user@cinesenai.com | USUARIO |
+| maria@cinesenai.com | USUARIO |
+| joao@cinesenai.com | USUARIO |
+| ana@cinesenai.com | USUARIO |
+| pedro@cinesenai.com | USUARIO |
+
+**O que mais vem pronto:** 15 filmes (de todos os gêneros, com pôster), 7 salas com os assentos, 25 sessões (hoje, amanhã e depois de amanhã), 8 reservas (uma cancelada) e 10 avaliações.
+
 Para recomeçar do zero, pare a API e apague o `cinesenai-local.db`. Ao subir de novo, ele é recriado.
 
 > ⚠️ Os dados do SQLite ficam **só na sua máquina** e não vão para o SQL Server. O console mostra qual banco está em uso quando a API sobe.

@@ -1,5 +1,8 @@
 # Changelog
 
+## V1.07.003 — 12/12/2026 15:50
+- Mock com mais registros: 7 usuários (2 ADMIN), 7 salas com assentos, 25 sessões (hoje, amanhã e depois de amanhã, sem conflito de horário), 8 reservas com assentos (1 cancelada) e 10 avaliações. README com os logins de teste.
+
 ## V1.07.002 — 12/12/2026 15:45
 - Mock: +10 filmes com pôster (Batman, Top Gun: Maverick, Barbie, Se Beber Não Case, Aranhaverso, Gato de Botas 2, Matrix, Avatar 2, Coringa, Corra!), cobrindo os 6 gêneros do front. Total: 15 filmes.
 
